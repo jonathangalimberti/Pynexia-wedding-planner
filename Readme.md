@@ -79,6 +79,8 @@ The storage layer is separated into reusable functions in `storage.js`.
 
 - **`getWeddings()`**: Retrieves all stored wedding plans. Returns an empty object when no data exists and validates the parsed JSON structure.
 - **`getWeddingById(planningId)`**: Retrieves a specific wedding plan using its Planning ID. Returns `null` if the requested ID does not exist.
+- **`isPlanningIdAvailable(planningId)`**: Checks whether a Planning ID is available. Returns `true` if the ID does not exist and `false` if it is already registered.
+- **`generatePlanningId()`**: Generates a unique Planning ID using the current date, time, and a random number. Checks availability and allows up to 100 attempts before throwing an error.
 
 ### Error Handling
 
@@ -86,6 +88,7 @@ The storage layer handles:
 - Local Storage access errors.
 - Invalid JSON data.
 - Unexpected data structures.
+- Planning ID generation failure after reaching the maximum number of attempts.
 
 Errors are propagated using exceptions so that higher application layers can handle them appropriately.
 
@@ -103,7 +106,7 @@ Where:
 - `HHMMSS`: Creation time.
 - `RR`: Random number between 01 and 99.
 
-The generated ID will be checked against existing records to prevent accidental duplicates.
+The generated ID is checked against existing records to prevent accidental duplicates.
 
 Customizable unique usernames may be considered in a future development stage.
 
@@ -127,13 +130,14 @@ Data remains stored locally in the browser where the planning was created. Cross
 - Initial Local Storage architecture.
 - `getWeddings()` implementation.
 - `getWeddingById(planningId)` implementation.
+- `isPlanningIdAvailable(planningId)` implementation.
+- `generatePlanningId()` implementation with collision checking and a maximum of 100 attempts.
 - Manual testing of storage retrieval and error handling scenarios.
 - Planning ID format and generation logic design.
 
 ### In Progress
 
-- Planning ID generator implementation.
-- Planning ID uniqueness validation.
+- Planning ID generation testing, including collision scenarios.
 - Wedding plan creation and persistence.
 - Application state management.
 
