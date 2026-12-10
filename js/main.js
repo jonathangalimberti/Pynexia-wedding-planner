@@ -1,0 +1,1 @@
+import { getWeddings, getWeddingById } from "./storage.js";

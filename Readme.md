@@ -52,6 +52,7 @@ wedding-planner/
 - HTML5
 - CSS3
 - JavaScript (Vanilla JS)
+- JavaScript ES Modules
 - Bootstrap 5
 - Local Storage
 - Git and GitHub
@@ -68,23 +69,73 @@ The design prioritizes readability, simplicity, responsiveness, and a consistent
 
 ## Data Storage
 
-The initial version will use the browser's Local Storage to persist wedding planning data.
+The initial version uses the browser's Local Storage to persist wedding planning data.
+
+Wedding planning records are stored under a single `weddings` key as a JSON object, using each Planning ID as its unique property key.
+
+The storage layer is separated into reusable functions in `storage.js`.
+
+### Current Storage Functions
+
+- **`getWeddings()`**: Retrieves all stored wedding plans. Returns an empty object when no data exists and validates the parsed JSON structure.
+- **`getWeddingById(planningId)`**: Retrieves a specific wedding plan using its Planning ID. Returns `null` if the requested ID does not exist.
+
+### Error Handling
+
+The storage layer handles:
+- Local Storage access errors.
+- Invalid JSON data.
+- Unexpected data structures.
+
+Errors are propagated using exceptions so that higher application layers can handle them appropriately.
+
+### Planning ID
+
+Each wedding plan will receive a unique Planning ID.
+
+The initial format is:
+
+`WP-YYYYMMDD-HHMMSS-RR`
+
+Where:
+- `WP`: Project identifier.
+- `YYYYMMDD`: Creation date.
+- `HHMMSS`: Creation time.
+- `RR`: Random number between 01 and 99.
+
+The generated ID will be checked against existing records to prevent accidental duplicates.
+
+Customizable unique usernames may be considered in a future development stage.
 
 No backend or database is required at this stage.
 
-Data will remain stored locally in the browser where the planning was created. Cross-device synchronization and shared access will require a future backend implementation.
+Data remains stored locally in the browser where the planning was created. Cross-device synchronization and shared access will require a future backend implementation.
 
 ## Project Status
 
-**Status:** Initial setup completed.
+**Status:** Initial setup and storage foundation completed.
 
-The project currently includes:
+### Completed
+
 - Initial Git and npm configuration.
 - Landing Page HTML structure.
 - Planner entry page.
 - Bootstrap integration.
 - Initial CSS architecture.
 - Base design variables and typography.
+- JavaScript ES Modules configuration.
+- Initial Local Storage architecture.
+- `getWeddings()` implementation.
+- `getWeddingById(planningId)` implementation.
+- Manual testing of storage retrieval and error handling scenarios.
+- Planning ID format and generation logic design.
+
+### In Progress
+
+- Planning ID generator implementation.
+- Planning ID uniqueness validation.
+- Wedding plan creation and persistence.
+- Application state management.
 
 Further development will follow the project roadmap.
 
