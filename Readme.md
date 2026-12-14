@@ -81,6 +81,7 @@ The storage layer is separated into reusable functions in `storage.js`.
 - **`getWeddingById(planningId)`**: Retrieves a specific wedding plan using its Planning ID. Returns `null` if the requested ID does not exist.
 - **`isPlanningIdAvailable(planningId)`**: Checks whether a Planning ID is available. Returns `true` if the ID does not exist and `false` if it is already registered.
 - **`generatePlanningId()`**: Generates a unique Planning ID using the current date, time, and a random number. Checks availability and allows up to 100 attempts before throwing an error.
+- **`createWedding(partnerOne, partnerTwo, weddingDate)`**: Creates a new wedding plan, checks for duplicate entries, generates a unique Planning ID, initializes the data structure, and persists it in Local Storage.
 
 ### Error Handling
 
@@ -89,6 +90,8 @@ The storage layer handles:
 - Invalid JSON data.
 - Unexpected data structures.
 - Planning ID generation failure after reaching the maximum number of attempts.
+- Duplicate wedding entries.
+- Local Storage persistence errors.
 
 Errors are propagated using exceptions so that higher application layers can handle them appropriately.
 
@@ -134,11 +137,14 @@ Data remains stored locally in the browser where the planning was created. Cross
 - `generatePlanningId()` implementation with collision checking and a maximum of 100 attempts.
 - Manual testing of storage retrieval and error handling scenarios.
 - Planning ID format and generation logic design.
+- `createWedding(partnerOne, partnerTwo, weddingDate)` implementation.
+- Wedding plan initialization and persistence.
+- Duplicate wedding entry detection, including reversed partner order.
+- Manual testing of wedding creation, retrieval, persistence, and error handling.
 
 ### In Progress
 
 - Planning ID generation testing, including collision scenarios.
-- Wedding plan creation and persistence.
 - Application state management.
 
 Further development will follow the project roadmap.
