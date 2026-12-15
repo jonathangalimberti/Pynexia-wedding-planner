@@ -1,3 +1,5 @@
+import { generateId } from "./id.js";
+
 function getWeddings() {
   let parsedWedding;
   let data;
@@ -37,49 +39,6 @@ function getWeddingById(planningId) {
   } else {
     return null;
   }
-}
-
-function isPlanningIdAvailable(planningId) {
-  let parsedWedding = getWeddings();
-
-  if (Object.hasOwn(parsedWedding, planningId)) {
-    return false;
-  } else {
-    return true;
-  }
-}
-
-function generatePlanningId() {
-  let attempts = 0;
-  let weddingCode;
-
-  do {
-    const date = new Date();
-
-    let fullYear = String(date.getFullYear());
-    let month = String(date.getMonth() + 1).padStart(2, "0");
-    let day = String(date.getDate()).padStart(2, "0");
-    let hours = String(date.getHours()).padStart(2, "0");
-    let minutes = String(date.getMinutes()).padStart(2, "0");
-    let seconds = String(date.getSeconds()).padStart(2, "0");
-
-    let dateCode = `${fullYear}${month}${day}-${hours}${minutes}${seconds}`;
-
-    let randomNumber = String(Math.floor(Math.random() * 99 + 1)).padStart(
-      2,
-      "0",
-    );
-    weddingCode = `WP-${dateCode}-${randomNumber}`;
-    attempts++;
-  } while (!isPlanningIdAvailable(weddingCode) && attempts < 100);
-
-  if (!isPlanningIdAvailable(weddingCode)) {
-    throw new Error(
-      "Unable to generate a unique Planning ID after 100 attempts.",
-    );
-  }
-
-  return weddingCode;
 }
 
 function isDuplicateWedding(partnerOne, partnerTwo, weddingDate) {
@@ -123,7 +82,7 @@ function createWedding(partnerOne, partnerTwo, weddingDate) {
     throw new Error("Duplicate wedding entry.");
   }
 
-  const planningId = generatePlanningId();
+  const planningId = generateId("WP", weddings);
 
   let wedding = {
     id: planningId,
@@ -150,15 +109,8 @@ function createWedding(partnerOne, partnerTwo, weddingDate) {
   } catch (error) {
     throw new Error("Unable to save data to localStorage.", { cause: error });
   }
-  
-  return planningId;
 
+  return planningId;
 }
 
-export {
-  getWeddings,
-  getWeddingById,
-  isPlanningIdAvailable,
-  generatePlanningId,
-  createWedding,
-};
+export { getWeddings, getWeddingById, createWedding };
