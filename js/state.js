@@ -44,51 +44,47 @@ function compareStates(collectionName) {
   return (
     JSON.stringify(weddingState[collectionName]) !==
     JSON.stringify(originalState[collectionName])
-    );
+  );
 }
 
-function updateWeddingState(collectionName, action, data) {
+function updateWeddingState(propertyName, action, data) {
   if (!weddingState) {
     console.error("Wedding state is not initialized.");
     return false;
-  } else if (!Object.hasOwn(weddingState, collectionName)) {
-    console.error(
-      `Collection ${collectionName} does not exist in weddingState.`,
-    );
+  } else if (!Object.hasOwn(weddingState, propertyName)) {
+    console.error(`Collection ${propertyName} does not exist in weddingState.`);
     return false;
-  } else if (collectionName === "couple" && action === "update") {
+  } else if (propertyName === "couple" && action === "update") {
     weddingState.couple = data;
     return true;
-  } else if (collectionName === "weddingDate" && action === "update") {
+  } else if (propertyName === "weddingDate" && action === "update") {
     weddingState.weddingDate = data;
     return true;
   }
 
-  if (!Array.isArray(weddingState[collectionName])) {
+  if (!Array.isArray(weddingState[propertyName])) {
     return false;
   } else if (action === "create") {
-    weddingState[collectionName].push(data);
+    weddingState[propertyName].push(data);
     return true;
   } else if (action === "update") {
-    const index = weddingState[collectionName].findIndex(
+    const index = weddingState[propertyName].findIndex(
       (item) => item.id === data.id,
     );
-    if (index === -1) {
-      return false;
-    } else if (index !== -1) {
-      weddingState[collectionName][index] = data;
+    if (index !== -1) {
+      weddingState[propertyName][index] = data;
       return true;
     }
+    return false;
   } else if (action === "delete") {
-    const index = weddingState[collectionName].findIndex(
+    const index = weddingState[propertyName].findIndex(
       (item) => item.id === data,
     );
-    if (index === -1) {
-      return false;
-    } else if (index !== -1) {
-      weddingState[collectionName].splice(index, 1);
+    if (index !== -1) {
+      weddingState[propertyName].splice(index, 1);
       return true;
     }
+    return false;
   } else {
     return false;
   }
@@ -98,4 +94,10 @@ function testGenerateId(prefix) {
   return generateId(prefix, weddingState);
 }
 
-export { logIn, getWeddingDetails, testGenerateId, updateWeddingState, compareStates };
+export {
+  logIn,
+  getWeddingDetails,
+  testGenerateId,
+  updateWeddingState,
+  compareStates,
+};
