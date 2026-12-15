@@ -113,4 +113,34 @@ function createWedding(partnerOne, partnerTwo, weddingDate) {
   return planningId;
 }
 
-export { getWeddings, getWeddingById, createWedding };
+function updateWedding(wedding) {
+  if (
+    !wedding ||
+    typeof wedding !== "object" ||
+    Array.isArray(wedding) ||
+    typeof wedding.id !== "string" ||
+    !wedding.id.trim()
+  ) {
+    throw new Error("Invalid wedding data.");
+  }
+
+  const weddings = getWeddings();
+
+  if (!Object.hasOwn(weddings, wedding.id)) {
+    throw new Error("Wedding plan not found.");
+  }
+
+  weddings[wedding.id] = wedding;
+
+  try {
+    localStorage.setItem("weddings", JSON.stringify(weddings));
+  } catch (error) {
+    throw new Error("Unable to update wedding data in localStorage.", {
+      cause: error,
+    });
+  }
+
+  return true;
+}
+
+export { getWeddings, getWeddingById, createWedding, updateWedding };

@@ -81,6 +81,7 @@ The storage layer is separated into reusable functions in `storage.js`.
 - **`getWeddings()`**: Retrieves all stored wedding plans. Returns an empty object when no data exists and validates the parsed JSON structure.
 - **`getWeddingById(planningId)`**: Retrieves a specific wedding plan using its Planning ID. Returns `null` if the requested ID does not exist.
 - **`createWedding(partnerOne, partnerTwo, weddingDate)`**: Creates a new wedding plan, checks for duplicate entries, generates a unique Planning ID, initializes the data structure, and persists it in Local Storage.
+- **`updateWedding(wedding)`**: Updates an existing wedding plan using its Planning ID and persists the complete updated object in Local Storage. Returns true when the operation succeeds and throws an error if the plan does not exist or persistence fails.
 
 ### Error Handling
 
@@ -90,6 +91,7 @@ The storage layer handles:
 - Unexpected data structures.
 - Planning ID generation failure after reaching the maximum number of attempts.
 - Duplicate wedding entries.
+- Missing wedding plans during updates.
 - Local Storage persistence errors.
 
 Errors are propagated using exceptions so that higher application layers can handle them appropriately.
@@ -138,6 +140,7 @@ Application state is managed through reusable functions in `state.js`.
 - **`getWeddingDetails(planningId)`**: Retrieves a wedding plan and initializes the application state. Creates an independent copy of the original state using `structuredClone()` for change tracking.
 - **`updateWeddingState(propertyName, action, data)`**: Creates, updates, or deletes records in the wedding plan collections. Also supports updating the couple's information and wedding date. Automatically generates unique IDs when creating collection records.
 - **`compareStates(collectionName)`**: Compares the current state with the original state to detect changes in a specific property.
+- **`saveWeddingState()`**: Persists the current wedding state to Local Storage through updateWedding(). Updates the original state snapshot only after a successful save, allowing subsequent changes to be tracked accurately.
 
 The state management layer supports the following collections:
 
@@ -176,12 +179,12 @@ State modifications are currently handled in memory. Persisting these changes to
 - Generic state updates through `updateWeddingState()`.
 - CRUD operations across all five collections.
 - State comparison through `compareStates()`.
-- Manual testing of storage retrieval, wedding creation, state updates, ID generation, and error handling scenarios.
+- Successful and failed persistence scenario testing, including error handling and state consistency.
+- Verification of data retrieval after saving and subsequent update cycles.
 
 ### In Progress
 
 - Additional Planning ID collision scenario testing.
-- Persistence of updated wedding plan data.
 - Application interface and integration.
 
 Further development will follow the project roadmap.

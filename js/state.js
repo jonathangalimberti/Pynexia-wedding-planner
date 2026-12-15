@@ -1,4 +1,4 @@
-import { getWeddingById } from "./storage.js";
+import { getWeddingById, updateWedding } from "./storage.js";
 import { generateId } from "./id.js";
 
 let weddingState = null;
@@ -106,9 +106,23 @@ function updateWeddingState(propertyName, action, data) {
   }
 }
 
+function saveWeddingState() {
+  if (!weddingState) {
+    console.error("Wedding state is not initialized.");
+    return false;
+  }
+
+  updateWedding(weddingState);
+
+  originalState = structuredClone(weddingState);
+
+  return true;
+}
+
 export {
   logIn,
   getWeddingDetails,
   updateWeddingState,
   compareStates,
+  saveWeddingState,
 };
