@@ -4,6 +4,15 @@ import { generateId } from "./id.js";
 let weddingState = null;
 let originalState = null;
 
+const collectionPrefixes = {
+  tasks: "TASK",
+  guests: "GST",
+  wishlist: "WISH",
+  expenses: "EXP",
+  events: "EVENT",
+};
+
+
 function logIn(id) {
   if (!id) {
     return console.error("Please enter a Planning ID.");
@@ -65,7 +74,14 @@ function updateWeddingState(propertyName, action, data) {
   if (!Array.isArray(weddingState[propertyName])) {
     return false;
   } else if (action === "create") {
-    weddingState[propertyName].push(data);
+    const prefix = collectionPrefixes[propertyName];
+    const id = generateId(prefix, weddingState);
+    const newRecord = {
+      ...data,
+      id: id
+    };
+
+    weddingState[propertyName].push(newRecord);
     return true;
   } else if (action === "update") {
     const index = weddingState[propertyName].findIndex(
@@ -90,14 +106,9 @@ function updateWeddingState(propertyName, action, data) {
   }
 }
 
-function testGenerateId(prefix) {
-  return generateId(prefix, weddingState);
-}
-
 export {
   logIn,
   getWeddingDetails,
-  testGenerateId,
   updateWeddingState,
   compareStates,
 };

@@ -38,6 +38,7 @@ wedding-planner/
 │   ├── main.js
 │   ├── state.js
 │   ├── storage.js
+│   ├── id.js
 │   └── modules/
 ├── assets/
 │   ├── images/
@@ -79,8 +80,6 @@ The storage layer is separated into reusable functions in `storage.js`.
 
 - **`getWeddings()`**: Retrieves all stored wedding plans. Returns an empty object when no data exists and validates the parsed JSON structure.
 - **`getWeddingById(planningId)`**: Retrieves a specific wedding plan using its Planning ID. Returns `null` if the requested ID does not exist.
-- **`isPlanningIdAvailable(planningId)`**: Checks whether a Planning ID is available. Returns `true` if the ID does not exist and `false` if it is already registered.
-- **`generatePlanningId()`**: Generates a unique Planning ID using the current date, time, and a random number. Checks availability and allows up to 100 attempts before throwing an error.
 - **`createWedding(partnerOne, partnerTwo, weddingDate)`**: Creates a new wedding plan, checks for duplicate entries, generates a unique Planning ID, initializes the data structure, and persists it in Local Storage.
 
 ### Error Handling
@@ -113,13 +112,46 @@ The generated ID is checked against existing records to prevent accidental dupli
 
 Customizable unique usernames may be considered in a future development stage.
 
-No backend or database is required at this stage.
+### Generic ID Generation
 
-Data remains stored locally in the browser where the planning was created. Cross-device synchronization and shared access will require a future backend implementation.
+ID generation is handled by a reusable function in `id.js`.
+
+- **`generateId(prefix, data)`**: Generates a unique identifier based on the specified prefix, current date, time, and a random number. Checks for collisions against the corresponding data collection and allows up to 100 attempts before throwing an error.
+
+The function supports the following record types:
+
+- `WP`: Wedding plans.
+- `TASK`: Tasks.
+- `GST`: Guests.
+- `EXP`: Expenses.
+- `WISH`: Wishlist items.
+- `EVENT`: Events.
+
+The ID generation logic is independent of the storage and application state modules. The caller provides the relevant data source for collision checking.
+
+## Application State Management
+
+Application state is managed through reusable functions in `state.js`.
+
+### Current State Functions
+
+- **`getWeddingDetails(planningId)`**: Retrieves a wedding plan and initializes the application state. Creates an independent copy of the original state using `structuredClone()` for change tracking.
+- **`updateWeddingState(propertyName, action, data)`**: Creates, updates, or deletes records in the wedding plan collections. Also supports updating the couple's information and wedding date. Automatically generates unique IDs when creating collection records.
+- **`compareStates(collectionName)`**: Compares the current state with the original state to detect changes in a specific property.
+
+The state management layer supports the following collections:
+
+- Tasks
+- Guests
+- Wishlist
+- Expenses
+- Events
+
+State modifications are currently handled in memory. Persisting these changes to Local Storage will be implemented in a subsequent development stage.
 
 ## Project Status
 
-**Status:** Initial setup and storage foundation completed.
+**Status:** Initial setup, storage foundation, and application state management implemented.
 
 ### Completed
 
@@ -133,19 +165,24 @@ Data remains stored locally in the browser where the planning was created. Cross
 - Initial Local Storage architecture.
 - `getWeddings()` implementation.
 - `getWeddingById(planningId)` implementation.
-- `isPlanningIdAvailable(planningId)` implementation.
-- `generatePlanningId()` implementation with collision checking and a maximum of 100 attempts.
-- Manual testing of storage retrieval and error handling scenarios.
-- Planning ID format and generation logic design.
 - `createWedding(partnerOne, partnerTwo, weddingDate)` implementation.
 - Wedding plan initialization and persistence.
 - Duplicate wedding entry detection, including reversed partner order.
-- Manual testing of wedding creation, retrieval, persistence, and error handling.
+- Generic ID generation through `generateId(prefix, data)`.
+- ID generation for wedding plans, tasks, guests, expenses, wishlist items, and events.
+- Collision checking with a maximum of 100 attempts.
+- Integration of automatic ID generation into collection record creation.
+- Application state initialization and original state tracking.
+- Generic state updates through `updateWeddingState()`.
+- CRUD operations across all five collections.
+- State comparison through `compareStates()`.
+- Manual testing of storage retrieval, wedding creation, state updates, ID generation, and error handling scenarios.
 
 ### In Progress
 
-- Planning ID generation testing, including collision scenarios.
-- Application state management.
+- Additional Planning ID collision scenario testing.
+- Persistence of updated wedding plan data.
+- Application interface and integration.
 
 Further development will follow the project roadmap.
 
