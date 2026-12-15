@@ -3,6 +3,7 @@ import { generateId } from "./id.js";
 
 let weddingState = null;
 let originalState = null;
+let isLoggedIn = false;
 
 const collectionPrefixes = {
   tasks: "TASK",
@@ -12,16 +13,68 @@ const collectionPrefixes = {
   events: "EVENT",
 };
 
-
 function logIn(id) {
-  if (!id) {
-    return console.error("Please enter a Planning ID.");
+  weddingState = null;
+  originalState = null;
+  isLoggedIn = false;
+
+  if (typeof id !== "string") {
+    return {
+      success: false,
+      code: "INVALID_ID",
+      message: "Planning ID must be a string.",
+    };
   }
 
-  if (!getWeddingDetails(id)) {
-    // Show options to correct the ID or create a wedding plan.
-    return console.error("Wrong ID.");
+  const planningId = id.trim();
+
+  if (!planningId) {
+    return {
+      success: false,
+      code: "EMPTY_ID",
+      message: "Please enter a Planning ID.",
+    };
   }
+
+  try {
+    const isInitialized = getWeddingDetails(planningId);
+
+    if (!isInitialized) {
+      return {
+        success: false,
+        code: "PLAN_NOT_FOUND",
+        message: "No wedding plan was found with the provided Planning ID.",
+        planningId,
+      };
+    }
+    isLoggedIn = true;
+    return {
+      success: true,
+      code: "LOGIN_SUCCESS",
+      message: "Login successful.",
+      planningId,
+    };
+  } catch (error) {
+    return {
+      success: false,
+      code: "STORAGE_ERROR",
+      message: "Unable to retrieve wedding plan data.",
+      planningId,
+      error,
+    };
+  }
+}
+
+function logOut() {
+  isLoggedIn = false;
+  weddingState = null;
+  originalState = null;
+
+  return true;
+}
+
+function isUserLoggedIn() {
+  return isLoggedIn;
 }
 
 function getWeddingDetails(planningId) {
@@ -57,6 +110,10 @@ function compareStates(collectionName) {
 }
 
 function updateWeddingState(propertyName, action, data) {
+  if (!isLoggedIn) {
+    console.error("No active session.");
+    return false;
+  }
   if (!weddingState) {
     console.error("Wedding state is not initialized.");
     return false;
@@ -78,7 +135,7 @@ function updateWeddingState(propertyName, action, data) {
     const id = generateId(prefix, weddingState);
     const newRecord = {
       ...data,
-      id: id
+      id: id,
     };
 
     weddingState[propertyName].push(newRecord);
@@ -107,6 +164,10 @@ function updateWeddingState(propertyName, action, data) {
 }
 
 function saveWeddingState() {
+  if (!isLoggedIn) {
+    console.error("No active session.");
+    return false;
+  }
   if (!weddingState) {
     console.error("Wedding state is not initialized.");
     return false;
@@ -121,6 +182,8 @@ function saveWeddingState() {
 
 export {
   logIn,
+  logOut,
+  isUserLoggedIn,
   getWeddingDetails,
   updateWeddingState,
   compareStates,

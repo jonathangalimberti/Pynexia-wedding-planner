@@ -8,7 +8,7 @@ The project combines a public landing page with a personal wedding planning dash
 
 Wedding Planner aims to provide couples with a simple and organized space to manage their wedding preparations.
 
-The application will initially use browser-based storage, allowing users to create and manage their wedding plans without requiring a backend.
+The application initially uses browser-based storage, allowing users to create and manage their wedding plans without requiring a backend.
 
 ## Main Features
 
@@ -60,9 +60,10 @@ wedding-planner/
 
 ## Design
 
-The application follows a *Soft Botanical Romance* visual identity, combining soft neutral tones, dusty rose, lavender, and sage green.
+The application follows a _Soft Botanical Romance_ visual identity, combining soft neutral tones, dusty rose, lavender, and sage green.
 
 Typography:
+
 - Cormorant Garamond
 - DM Sans
 
@@ -81,11 +82,12 @@ The storage layer is separated into reusable functions in `storage.js`.
 - **`getWeddings()`**: Retrieves all stored wedding plans. Returns an empty object when no data exists and validates the parsed JSON structure.
 - **`getWeddingById(planningId)`**: Retrieves a specific wedding plan using its Planning ID. Returns `null` if the requested ID does not exist.
 - **`createWedding(partnerOne, partnerTwo, weddingDate)`**: Creates a new wedding plan, checks for duplicate entries, generates a unique Planning ID, initializes the data structure, and persists it in Local Storage.
-- **`updateWedding(wedding)`**: Updates an existing wedding plan using its Planning ID and persists the complete updated object in Local Storage. Returns true when the operation succeeds and throws an error if the plan does not exist or persistence fails.
+- **`updateWedding(wedding)`**: Updates an existing wedding plan using its Planning ID and persists the complete updated object in Local Storage. Returns `true` when the operation succeeds and throws an error if the plan does not exist or persistence fails.
 
 ### Error Handling
 
 The storage layer handles:
+
 - Local Storage access errors.
 - Invalid JSON data.
 - Unexpected data structures.
@@ -94,17 +96,18 @@ The storage layer handles:
 - Missing wedding plans during updates.
 - Local Storage persistence errors.
 
-Errors are propagated using exceptions so that higher application layers can handle them appropriately.
+Errors are propagated using exceptions so that higher application layers can handle them appropriately. Original errors are preserved through the `cause` property when wrapping exceptions.
 
 ### Planning ID
 
-Each wedding plan will receive a unique Planning ID.
+Each wedding plan receives a unique Planning ID.
 
 The initial format is:
 
 `WP-YYYYMMDD-HHMMSS-RR`
 
 Where:
+
 - `WP`: Project identifier.
 - `YYYYMMDD`: Creation date.
 - `HHMMSS`: Creation time.
@@ -135,12 +138,36 @@ The ID generation logic is independent of the storage and application state modu
 
 Application state is managed through reusable functions in `state.js`.
 
-### Current State Functions
+The state management layer maintains:
+
+- The current wedding plan state (`weddingState`).
+- An independent snapshot of the original state (`originalState`), used for change tracking.
+- The current session status (`isLoggedIn`).
+
+### Session Management
+
+- **`logIn(planningId)`**: Attempts to retrieve and initialize a wedding plan using its Planning ID. Validates the provided ID, resets any previous session state, and returns a result object indicating whether the login succeeded or failed.
+- **`logOut()`**: Ends the current session and clears the in-memory wedding state and original state snapshot.
+- **`isUserLoggedIn()`**: Returns the current session status.
+
+Login failures are handled through structured result objects with specific error codes, while storage-related exceptions are preserved for further inspection.
+
+### State Management Functions
 
 - **`getWeddingDetails(planningId)`**: Retrieves a wedding plan and initializes the application state. Creates an independent copy of the original state using `structuredClone()` for change tracking.
 - **`updateWeddingState(propertyName, action, data)`**: Creates, updates, or deletes records in the wedding plan collections. Also supports updating the couple's information and wedding date. Automatically generates unique IDs when creating collection records.
 - **`compareStates(collectionName)`**: Compares the current state with the original state to detect changes in a specific property.
-- **`saveWeddingState()`**: Persists the current wedding state to Local Storage through updateWedding(). Updates the original state snapshot only after a successful save, allowing subsequent changes to be tracked accurately.
+- **`saveWeddingState()`**: Persists the current wedding state to Local Storage through `updateWedding()`. Updates the original state snapshot only after a successful save, allowing subsequent changes to be tracked accurately.
+
+### Session Protection
+
+State modification and persistence operations require an active session.
+
+Both `updateWeddingState()` and `saveWeddingState()` verify the session status before performing their operations. If no active session exists, they reject the operation and return `false`.
+
+Logging out clears the in-memory state, preventing further modifications or persistence until another successful login.
+
+### Supported Collections
 
 The state management layer supports the following collections:
 
@@ -150,11 +177,11 @@ The state management layer supports the following collections:
 - Expenses
 - Events
 
-State modifications are currently handled in memory. Persisting these changes to Local Storage will be implemented in a subsequent development stage.
+State modifications are handled in memory and can be persisted to Local Storage through `saveWeddingState()`. The original state snapshot is updated only after successful persistence.
 
 ## Project Status
 
-**Status:** Initial setup, storage foundation, and application state management implemented.
+**Status:** Initial setup, storage foundation, state management, persistence, and session management implemented.
 
 ### Completed
 
@@ -179,8 +206,14 @@ State modifications are currently handled in memory. Persisting these changes to
 - Generic state updates through `updateWeddingState()`.
 - CRUD operations across all five collections.
 - State comparison through `compareStates()`.
+- Wedding state persistence through `saveWeddingState()`.
+- Session management through `logIn()`, `logOut()`, and `isUserLoggedIn()`.
+- Login validation and error handling.
+- Session protection for state modifications and persistence.
 - Successful and failed persistence scenario testing, including error handling and state consistency.
+- Login and logout scenario testing.
 - Verification of data retrieval after saving and subsequent update cycles.
+- Regression testing of session protection, CRUD operations, persistence, and error recovery.
 
 ### In Progress
 
