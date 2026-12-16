@@ -77,6 +77,14 @@ function isUserLoggedIn() {
   return isLoggedIn;
 }
 
+function getCurrentWedding() {
+  if (!isLoggedIn || !weddingState) {
+    return null;
+  }
+
+  return structuredClone(weddingState);
+}
+
 function getWeddingDetails(planningId) {
   weddingState = getWeddingById(planningId);
 
@@ -126,6 +134,9 @@ function updateWeddingState(propertyName, action, data) {
   } else if (propertyName === "weddingDate" && action === "update") {
     weddingState.weddingDate = data;
     return true;
+  } else if (propertyName === "settings" && action === "update") {
+    weddingState.settings = data;
+    return true;
   }
 
   if (!Array.isArray(weddingState[propertyName])) {
@@ -172,18 +183,23 @@ function saveWeddingState() {
     console.error("Wedding state is not initialized.");
     return false;
   }
+  try {
+    updateWedding(weddingState);
 
-  updateWedding(weddingState);
+    originalState = structuredClone(weddingState);
 
-  originalState = structuredClone(weddingState);
-
-  return true;
+    return true;
+  } catch (error) {
+    weddingState = structuredClone(originalState);
+    throw error;
+  }
 }
 
 export {
   logIn,
   logOut,
   isUserLoggedIn,
+  getCurrentWedding,
   getWeddingDetails,
   updateWeddingState,
   compareStates,

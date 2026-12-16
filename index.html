@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -61,9 +61,15 @@
               </li>
 
               <li class="nav-item">
-                <a class="btn btn-primary-custom" href="./planner/">
+                <button
+                  type="button"
+                  class="btn btn-primary-custom"
+                  id="show-access-view"
+                  data-bs-toggle="modal"
+                  data-bs-target="#access-plan-modal"
+                >
                   My Planner
-                </a>
+                </button>
               </li>
             </ul>
           </div>
@@ -72,44 +78,206 @@
     </header>
 
     <main>
-      <section class="hero-section">
-        <div class="container text-center">
-          <p class="eyebrow">Every detail counts</p>
+      <div id="landing-view">
+        <section class="hero-section">
+          <div class="container text-center">
+            <p class="eyebrow">Every detail counts</p>
 
-          <h1>
-            The beginning of a story,
-            <span>a day to remember.</span>
-          </h1>
+            <h1>
+              The beginning of a story,
+              <span>a day to remember.</span>
+            </h1>
 
-          <p class="hero-description">
-            Organize every detail of your wedding in one place and enjoy the
-            journey to the big day.
-          </p>
+            <p class="hero-description">
+              Organize every detail of your wedding in one place and enjoy the
+              journey to the big day.
+            </p>
 
-          <a href="./planner/" class="btn btn-primary-custom">
-            Start planning
-          </a>
+            <button
+              type="button"
+              class="btn btn-primary-custom"
+              id="show-create-view"
+              data-bs-toggle="modal"
+              data-bs-target="#create-plan-modal"
+            >
+              Start planning
+            </button>
+          </div>
+        </section>
+
+        <section id="features" class="content-section">
+          <div class="container text-center">
+            <h2>Everything they need, in one place</h2>
+            <p>You will soon learn about all the features.</p>
+          </div>
+        </section>
+
+        <section id="about" class="content-section">
+          <div class="container text-center">
+            <h2>Enjoy every moment of the journey</h2>
+          </div>
+        </section>
+
+        <section id="contact" class="content-section">
+          <div class="container text-center">
+            <h2>Let’s talk</h2>
+          </div>
+        </section>
+      </div>
+
+      <div
+        class="modal fade"
+        id="create-plan-modal"
+        tabindex="-1"
+        aria-labelledby="create-plan-modal-title"
+        aria-hidden="true"
+      >
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <div>
+                <p class="eyebrow mb-2">Your journey starts here</p>
+                <h2 class="modal-title fs-3" id="create-plan-modal-title">
+                  Create Your Wedding Plan
+                </h2>
+              </div>
+
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Close"
+              ></button>
+            </div>
+
+            <form id="create-plan-form">
+              <div class="modal-body">
+                <p>
+                  Start organizing your special day by creating your wedding
+                  plan.
+                </p>
+
+                <div class="mb-3">
+                  <label for="partner-one" class="form-label"
+                    >Partner One</label
+                  >
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="partner-one"
+                    name="partnerOne"
+                    placeholder="Enter the first partner's name"
+                    required
+                  />
+                </div>
+
+                <div class="mb-3">
+                  <label for="partner-two" class="form-label"
+                    >Partner Two</label
+                  >
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="partner-two"
+                    name="partnerTwo"
+                    placeholder="Enter the second partner's name"
+                    required
+                  />
+                </div>
+
+                <div class="mb-3">
+                  <label for="wedding-date" class="form-label"
+                    >Wedding Date</label
+                  >
+                  <input
+                    type="date"
+                    class="form-control"
+                    id="wedding-date"
+                    name="weddingDate"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="modal-footer">
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary"
+                  data-bs-dismiss="modal"
+                >
+                  Cancel
+                </button>
+
+                <button type="submit" class="btn btn-primary-custom">
+                  Create Plan
+                </button>
+              </div>
+            </form>
+          </div>
         </div>
-      </section>
+      </div>
 
-      <section id="features" class="content-section">
-        <div class="container text-center">
-          <h2>Everything they need, in one place</h2>
-          <p>You will soon learn about all the features.</p>
-        </div>
-      </section>
+      <div
+        class="modal fade"
+        id="access-plan-modal"
+        tabindex="-1"
+        aria-labelledby="access-plan-modal-title"
+        aria-hidden="true"
+      >
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+          <div class="modal-content">
+            <div class="modal-header">
+              <div>
+                <p class="eyebrow mb-2">Welcome back</p>
+                <h2 class="modal-title fs-3" id="access-plan-modal-title">
+                  Access Your Wedding Plan
+                </h2>
+              </div>
 
-      <section id="about" class="content-section">
-        <div class="container text-center">
-          <h2>Enjoy every moment of the journey</h2>
-        </div>
-      </section>
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Close"
+              ></button>
+            </div>
 
-      <section id="contact" class="content-section">
-        <div class="container text-center">
-          <h2>Let’s talk</h2>
+            <form id="access-plan-form">
+              <div class="modal-body">
+                <p>Enter your Planning ID to access your wedding plan.</p>
+
+                <div class="mb-3">
+                  <label for="planning-id" class="form-label"
+                    >Planning ID</label
+                  >
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="planning-id"
+                    name="planningId"
+                    placeholder="WP-YYYYMMDD-HHMMSS-RR"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="modal-footer">
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary"
+                  data-bs-dismiss="modal"
+                >
+                  Cancel
+                </button>
+
+                <button type="submit" class="btn btn-primary-custom">
+                  Access Plan
+                </button>
+              </div>
+            </form>
+          </div>
         </div>
-      </section>
+      </div>
     </main>
 
     <footer class="site-footer text-center">

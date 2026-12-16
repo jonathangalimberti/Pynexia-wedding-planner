@@ -14,13 +14,14 @@ The application initially uses browser-based storage, allowing users to create a
 
 Planned features:
 
-- **Dashboard:** Overview of wedding planning progress and important information.
+- **Dashboard:** Displays an overview of wedding planning progress, including task completion, guest confirmations, budget summaries, wishlist status, and upcoming events.
 - **Task Management:** Create, edit, delete, and track wedding-related tasks.
 - **Guest Management:** Organize guest lists and RSVP confirmations.
 - **Budget Management:** Track estimated and actual wedding expenses.
 - **Calendar:** Manage important dates and wedding-related events.
 - **Wishlist:** Create and manage a wedding gift wishlist.
 - **Customization:** Personalize the application appearance and preferences.
+
 
 ## Project Structure
 
@@ -39,7 +40,15 @@ wedding-planner/
 │   ├── state.js
 │   ├── storage.js
 │   ├── id.js
-│   └── modules/
+│   ├── planner.js
+│   ├── modules/
+│   │   ├── dashboard.js
+│   │   ├── tasks.js
+│   │   ├── guests.js
+│   │   ├── wishlist.js
+│   │   ├── budget.js
+│   │   ├── calendar.js
+│   │   └── settings.js
 ├── assets/
 │   ├── images/
 │   └── icons/
@@ -155,7 +164,7 @@ Login failures are handled through structured result objects with specific error
 ### State Management Functions
 
 - **`getWeddingDetails(planningId)`**: Retrieves a wedding plan and initializes the application state. Creates an independent copy of the original state using `structuredClone()` for change tracking.
-- **`updateWeddingState(propertyName, action, data)`**: Creates, updates, or deletes records in the wedding plan collections. Also supports updating the couple's information and wedding date. Automatically generates unique IDs when creating collection records.
+- **`updateWeddingState(propertyName, action, data)`**: Creates, updates, or deletes records in the wedding plan collections. Also supports updating the couple's information, wedding date, and application settings. Automatically generates unique IDs when creating collection records.
 - **`compareStates(collectionName)`**: Compares the current state with the original state to detect changes in a specific property.
 - **`saveWeddingState()`**: Persists the current wedding state to Local Storage through `updateWedding()`. Updates the original state snapshot only after a successful save, allowing subsequent changes to be tracked accurately.
 
@@ -181,7 +190,7 @@ State modifications are handled in memory and can be persisted to Local Storage 
 
 ## Project Status
 
-**Status:** Initial setup, storage foundation, state management, persistence, and session management implemented.
+**Status:** Initial setup, storage foundation, state management, functional modules, and Dashboard data integration implemented.
 
 ### Completed
 
@@ -214,11 +223,17 @@ State modifications are handled in memory and can be persisted to Local Storage 
 - Login and logout scenario testing.
 - Verification of data retrieval after saving and subsequent update cycles.
 - Regression testing of session protection, CRUD operations, persistence, and error recovery.
+- Functional modules for Tasks, Guests, Wishlist, Budget, Calendar, and Settings.
+- Dashboard data aggregation through `getDashboardData()`.
+- Dashboard summary calculations for tasks, guests, wishlist, and budget.
+- Upcoming events filtering, sorting, and display.
+- Dashboard integration and functional testing.
 
 ### In Progress
 
-- Additional Planning ID collision scenario testing.
-- Application interface and integration.
+### In Progress
+
+- Dashboard interface styling and responsive implementation.
 
 Further development will follow the project roadmap.
 

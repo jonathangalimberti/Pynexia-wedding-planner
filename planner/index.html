@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -20,29 +20,95 @@
     />
 
     <link rel="stylesheet" href="../css/styles.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
   </head>
 
   <body>
     <header class="planner-header">
-      <div class="container py-3">
-        <a href="../index.html" class="brand-link"> Wedding Planner </a>
+      <div
+        class="container py-3 d-flex justify-content-between align-items-center"
+      >
+        <a href="../index.html" class="brand-link" id="couple-name">
+          Wedding Planner
+        </a>
+
+        <button type="button" class="btn btn-primary-custom" id="logout-btn">
+          Log out
+        </button>
       </div>
     </header>
 
     <main class="container py-5">
-      <section class="text-center">
+      <!-- Wedding overview -->
+      <section id="wedding-overview" class="mb-5">
         <p class="eyebrow">Your big day begins here</p>
 
-        <h1>My planning</h1>
+        <h1 id="wedding-title">My planning</h1>
 
-        <p>Welcome to your space for organization.</p>
+        <p id="wedding-date"></p>
+        <p id="wedding-countdown"></p>
+      </section>
 
-        <a href="../index.html" class="btn btn-primary-custom">
-          Back to the beginning
-        </a>
+      <!-- Planning summary -->
+      <section id="planning-summary" class="mb-5">
+        <h2 class="mb-4">Your planning overview</h2>
+
+        <div class="row g-4">
+          <!-- Tasks -->
+          <div class="col-12 col-md-6">
+            <article id="tasks-summary">
+              <h3>Tasks</h3>
+              <p id="tasks-progress"></p>
+              <p id="tasks-completed"></p>
+              <p id="tasks-pending"></p>
+            </article>
+          </div>
+
+          <!-- Guests -->
+          <div class="col-12 col-md-6">
+            <article id="guests-summary">
+              <h3>Guests</h3>
+              <p id="guests-total"></p>
+              <p id="guests-confirmed"></p>
+              <p id="guests-pending"></p>
+            </article>
+          </div>
+
+          <!-- Budget -->
+          <div class="col-12 col-md-6">
+            <article id="budget-summary">
+              <h3>Budget</h3>
+              <p id="budget-estimated"></p>
+              <p id="budget-actual"></p>
+              <p id="budget-usage"></p>
+              <p id="budget-paid"></p>
+              <p id="budget-pending"></p>
+              <p id="budget-remaining"></p>
+            </article>
+          </div>
+
+          <!-- Wishlist -->
+          <div class="col-12 col-md-6">
+            <article id="wishlist-summary">
+              <h3>Wishlist</h3>
+              <p id="wishlist-total"></p>
+              <p id="wishlist-purchased"></p>
+              <p id="wishlist-pending"></p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Upcoming events -->
+      <section id="upcoming-events">
+        <h2>Upcoming events</h2>
+
+        <div id="events-container"></div>
       </section>
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="../js/planner.js"></script>
   </body>
 </html>

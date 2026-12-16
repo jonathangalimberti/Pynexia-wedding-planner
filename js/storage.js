@@ -63,7 +63,12 @@ function isDuplicateWedding(partnerOne, partnerTwo, weddingDate) {
   return false;
 }
 
-function createWedding(partnerOne, partnerTwo, weddingDate) {
+function createWedding(
+  partnerOne,
+  partnerTwo,
+  weddingDate,
+  initialSettings = {},
+) {
   const weddings = getWeddings();
   const partnerOneEdited = (partnerOne) => {
     return (
@@ -99,8 +104,10 @@ function createWedding(partnerOne, partnerTwo, weddingDate) {
     wishlist: [],
     expenses: [],
     events: [],
-
-    settings: {},
+    settings: {
+      currency: initialSettings.currency || "USD",
+      dateFormat: initialSettings.dateFormat || "MM/DD/YYYY",
+    },
   };
 
   weddings[planningId] = wedding;
