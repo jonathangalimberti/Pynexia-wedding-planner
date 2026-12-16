@@ -106,3 +106,65 @@ a {
 .planner-header {
   border-bottom: 1px solid var(--color-primary);
 }
+
+/* Task modals */
+
+#create-task-modal .modal-content,
+#edit-task-modal .modal-content {
+  border: 1px solid var(--color-primary);
+  border-radius: 1.25rem;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  box-shadow: 0 12px 35px rgba(85, 75, 80, 0.12);
+}
+
+#create-task-modal .modal-header,
+#edit-task-modal .modal-header,
+#create-task-modal .modal-footer,
+#edit-task-modal .modal-footer {
+  border-color: var(--color-primary);
+  padding: 1.25rem 1.5rem;
+}
+
+#create-task-modal .modal-title,
+#edit-task-modal .modal-title {
+  font-size: 1.75rem;
+  color: var(--color-text);
+}
+
+#create-task-modal .modal-body,
+#edit-task-modal .modal-body {
+  padding: 1.5rem;
+}
+
+#create-task-modal .form-label,
+#edit-task-modal .form-label {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+#create-task-modal .form-control,
+#edit-task-modal .form-control {
+  border: 1px solid var(--color-primary);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+#create-task-modal .form-control:focus,
+#edit-task-modal .form-control:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 0.2rem rgba(169, 185, 165, 0.2);
+}
+
+#create-task-modal .btn-close,
+#edit-task-modal .btn-close {
+  box-shadow: none;
+}
+
+#create-task-modal .modal-footer .btn,
+#edit-task-modal .modal-footer .btn {
+  border-radius: 2rem;
+  padding: 0.65rem 1.25rem;
+}

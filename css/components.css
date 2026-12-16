@@ -1,0 +1,648 @@
+/* Planning summary cards */
+
+#planning-summary article {
+  height: 100%;
+  padding: 1.75rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-primary);
+  border-radius: 1rem;
+  box-shadow: 0 4px 16px rgba(85, 75, 80, 0.05);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+#planning-summary article:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(85, 75, 80, 0.08);
+}
+
+#planning-summary article h3 {
+  margin-bottom: 1.25rem;
+  color: var(--color-text);
+  font-size: 1.65rem;
+}
+
+#planning-summary article p {
+  margin-bottom: 0.5rem;
+  color: var(--color-text);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+#planning-summary article p:last-child {
+  margin-bottom: 0;
+}
+
+/* Main summary values */
+
+#tasks-progress,
+#guests-total,
+#budget-estimated,
+#wishlist-total {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+/* Wedding overview */
+
+#wedding-overview {
+  padding: 2.5rem 1rem;
+  text-align: center;
+}
+
+#wedding-overview .eyebrow {
+  margin-bottom: 1rem;
+  color: #a77e88;
+}
+
+#wedding-title {
+  margin-bottom: 1rem;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1.1;
+}
+
+#wedding-date {
+  margin-bottom: 1rem;
+  color: var(--color-text);
+  font-size: 1.1rem;
+}
+
+#wedding-countdown {
+  display: inline-block;
+  margin-bottom: 0;
+  padding: 0.65rem 1.5rem;
+  border: 1px solid var(--color-primary);
+  border-radius: 2rem;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* Upcoming events */
+
+#upcoming-events h2 {
+  margin-bottom: 1.5rem;
+}
+
+#events-container {
+  display: grid;
+  gap: 1rem;
+}
+
+#events-container article {
+  padding: 1.5rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-primary);
+  border-radius: 1rem;
+  box-shadow: 0 4px 16px rgba(85, 75, 80, 0.05);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+#events-container article:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(85, 75, 80, 0.08);
+}
+
+#events-container article h3 {
+  margin-bottom: 0.75rem;
+  font-size: 1.5rem;
+}
+
+#events-container article p {
+  margin-bottom: 0.4rem;
+  color: var(--color-text);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+#events-container article p:last-child {
+  margin-bottom: 0;
+}
+
+#events-container > p {
+  margin: 0;
+  padding: 1.5rem;
+  color: var(--color-text);
+  text-align: center;
+}
+
+/* Planner header */
+
+/* Planner section headers */
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.section-header h2 {
+  margin-bottom: 0;
+}
+
+.planner-header .brand-link {
+  transition: color 0.2s ease;
+}
+
+.planner-header .brand-link:hover {
+  color: #a77e88;
+}
+
+#logout-btn {
+  font-size: 0.9rem;
+}
+
+/* Tasks section */
+
+#tasks-container {
+  display: grid;
+  gap: 1rem;
+}
+
+#tasks-container > p {
+  margin: 0;
+  padding: 2rem;
+  color: var(--color-text);
+  text-align: center;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-primary);
+  border-radius: 1rem;
+}
+
+/* Task cards */
+
+.task-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.5rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-primary);
+  border-radius: 1rem;
+  box-shadow: 0 4px 16px rgba(85, 75, 80, 0.05);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.task-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(85, 75, 80, 0.08);
+}
+
+/* Task checkbox */
+
+.task-checkbox {
+  flex-shrink: 0;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.3rem;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+/* Task content */
+
+.task-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-title {
+  margin-bottom: 0.5rem;
+  color: var(--color-text);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.task-description,
+.task-due-date {
+  margin-bottom: 0.4rem;
+  color: var(--color-text);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.task-due-date {
+  margin-bottom: 0;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+/* Completed tasks */
+
+.task-item.completed {
+  opacity: 0.7;
+}
+
+.task-item.completed .task-title {
+  text-decoration: line-through;
+}
+
+/* Task actions */
+
+.task-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.5rem;
+}
+
+.task-actions button {
+  font-size: 0.85rem;
+}
+
+/* Guests section */
+
+#guests-container {
+  display: grid;
+  gap: 1rem;
+}
+
+#guests-container > p {
+  margin: 0;
+  padding: 2rem;
+  color: var(--color-text);
+  text-align: center;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-primary);
+  border-radius: 1rem;
+}
+
+/* Guest cards */
+
+.guest-item {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-primary);
+  border-radius: 1rem;
+  box-shadow: 0 4px 16px rgba(85, 75, 80, 0.05);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.guest-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(85, 75, 80, 0.08);
+}
+
+/* Guest information */
+
+.guest-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.guest-name {
+  margin-bottom: 0.5rem;
+  color: var(--color-text);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.guest-email,
+.guest-phone {
+  margin-bottom: 0.3rem;
+  color: var(--color-text);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.guest-phone {
+  margin-bottom: 0;
+}
+
+/* Guest confirmation */
+
+.guest-confirmation {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.guest-status {
+  padding: 0.4rem 0.85rem;
+  border-radius: 2rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.guest-status.confirmed {
+  background-color: rgba(169, 185, 165, 0.2);
+  color: #536b50;
+}
+
+.guest-status.pending {
+  background-color: rgba(232, 215, 213, 0.4);
+  color: var(--color-text);
+}
+
+.guest-checkbox {
+  flex-shrink: 0;
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+/* Guest actions */
+
+.guest-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.5rem;
+}
+
+.guest-actions button {
+  font-size: 0.85rem;
+}
+
+/* Wishlist section */
+
+#wishlist-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 1.5rem;
+}
+
+/* Wishlist cards */
+
+.wishlist-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-primary);
+  border-radius: 1rem;
+  box-shadow: 0 4px 16px rgba(85, 75, 80, 0.05);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.wishlist-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(85, 75, 80, 0.08);
+}
+
+/* Wishlist images */
+
+.wishlist-image,
+.wishlist-image-placeholder {
+  width: 100%;
+  height: 12rem;
+}
+
+.wishlist-image {
+  display: block;
+  object-fit: cover;
+}
+
+.wishlist-image-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background-color: rgba(232, 215, 213, 0.3);
+  color: var(--color-text);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* Wishlist details */
+
+.wishlist-details {
+  flex: 1;
+  padding: 1.25rem 1.25rem 0.75rem;
+  min-width: 0;
+}
+
+.wishlist-details h3 {
+  margin-bottom: 0.75rem;
+  color: var(--color-text);
+  font-size: 1.2rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.wishlist-details p {
+  margin-bottom: 0.6rem;
+  color: var(--color-text);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.wishlist-details a {
+  color: var(--color-accent);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.wishlist-details a:hover {
+  text-decoration: underline;
+}
+
+/* Wishlist purchase status */
+
+.wishlist-status {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 1.25rem 1rem;
+  color: var(--color-text);
+  font-size: 0.85rem;
+}
+
+.wishlist-status input {
+  flex-shrink: 0;
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+/* Wishlist actions */
+
+.wishlist-actions {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0 1.25rem 1.25rem;
+}
+
+.wishlist-actions button {
+  flex: 1;
+  font-size: 0.85rem;
+}
+
+/* Expenses section */
+
+#expenses-container {
+  display: grid;
+  gap: 1rem;
+}
+
+#expenses-container > p {
+  margin: 0;
+  padding: 2rem;
+  color: var(--color-text);
+  text-align: center;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-primary);
+  border-radius: 1rem;
+}
+
+/* Expense cards */
+
+.expense-item {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-primary);
+  border-radius: 1rem;
+  box-shadow: 0 4px 16px rgba(85, 75, 80, 0.05);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.expense-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(85, 75, 80, 0.08);
+}
+
+/* Expense information */
+
+.expense-content {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Expense payment status */
+
+.expense-payment-status {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Expense actions */
+
+.expense-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.5rem;
+}
+
+.expense-actions button {
+  font-size: 0.85rem;
+}
+
+/* Calendar section */
+
+#calendar-container {
+  display: grid;
+  gap: 1rem;
+}
+
+#calendar-container > p {
+  margin: 0;
+  padding: 2rem;
+  color: var(--color-text);
+  text-align: center;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-primary);
+  border-radius: 1rem;
+}
+
+/* Calendar event cards */
+
+.calendar-event {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-primary);
+  border-radius: 1rem;
+  box-shadow: 0 4px 16px rgba(85, 75, 80, 0.05);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.calendar-event:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(85, 75, 80, 0.08);
+}
+
+/* Calendar event information */
+
+.calendar-event-content {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Calendar event actions */
+
+.calendar-event-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.5rem;
+}
+
+.calendar-event-actions button {
+  font-size: 0.85rem;
+}
+
+/* Settings section */
+
+#settings-form {
+  max-width: 40rem;
+  padding: 1.75rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-primary);
+  border-radius: 1rem;
+  box-shadow: 0 4px 16px rgba(85, 75, 80, 0.05);
+}
+
+#settings-form .mb-3 {
+  margin-bottom: 1.5rem !important;
+}
+
+#settings-form label {
+  margin-bottom: 0.5rem;
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+#settings-form .form-select {
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--color-primary);
+  border-radius: 0.75rem;
+  color: var(--color-text);
+}
+
+#settings-form .form-select:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 0.2rem rgba(169, 185, 165, 0.2);
+}
+
+#settings-form button {
+  margin-top: 0.5rem;
+}

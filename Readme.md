@@ -12,16 +12,15 @@ The application initially uses browser-based storage, allowing users to create a
 
 ## Main Features
 
-Planned features:
+Implemented features:
 
 - **Dashboard:** Displays an overview of wedding planning progress, including task completion, guest confirmations, budget summaries, wishlist status, and upcoming events.
 - **Task Management:** Create, edit, delete, and track wedding-related tasks.
 - **Guest Management:** Organize guest lists and RSVP confirmations.
-- **Budget Management:** Track estimated and actual wedding expenses.
-- **Calendar:** Manage important dates and wedding-related events.
-- **Wishlist:** Create and manage a wedding gift wishlist.
-- **Customization:** Personalize the application appearance and preferences.
-
+- **Budget Management:** Track estimated and actual wedding expenses, including payment status.
+- **Calendar:** Create, edit, delete, and organize important dates and wedding-related events.
+- **Wishlist:** Create and manage a wedding gift wishlist, including item details, images, links, and purchase status.
+- **Settings:** Configure application preferences, including currency and date format.
 
 ## Project Structure
 
@@ -54,7 +53,7 @@ wedding-planner/
 │   └── icons/
 ├── .gitignore
 ├── package.json
-└── README.md
+└── Readme.md
 ```
 
 ## Technologies
@@ -90,7 +89,7 @@ The storage layer is separated into reusable functions in `storage.js`.
 
 - **`getWeddings()`**: Retrieves all stored wedding plans. Returns an empty object when no data exists and validates the parsed JSON structure.
 - **`getWeddingById(planningId)`**: Retrieves a specific wedding plan using its Planning ID. Returns `null` if the requested ID does not exist.
-- **`createWedding(partnerOne, partnerTwo, weddingDate)`**: Creates a new wedding plan, checks for duplicate entries, generates a unique Planning ID, initializes the data structure, and persists it in Local Storage.
+- **`createWedding(partnerOne, partnerTwo, weddingDate, initialSettings)`**: Creates a new wedding plan, checks for duplicate entries, generates a unique Planning ID, initializes the data structure and application settings, and persists it in Local Storage.
 - **`updateWedding(wedding)`**: Updates an existing wedding plan using its Planning ID and persists the complete updated object in Local Storage. Returns `true` when the operation succeeds and throws an error if the plan does not exist or persistence fails.
 
 ### Error Handling
@@ -190,7 +189,7 @@ State modifications are handled in memory and can be persisted to Local Storage 
 
 ## Project Status
 
-**Status:** Initial setup, storage foundation, state management, functional modules, and Dashboard data integration implemented.
+**Status:** Initial setup, storage foundation, state management, functional modules, Dashboard data integration, and initial interface styling implemented.
 
 ### Completed
 
@@ -228,12 +227,12 @@ State modifications are handled in memory and can be persisted to Local Storage 
 - Dashboard summary calculations for tasks, guests, wishlist, and budget.
 - Upcoming events filtering, sorting, and display.
 - Dashboard integration and functional testing.
+- Interface styling for Dashboard and functional modules.
+- Responsive layouts for the main Dashboard components and functional modules.
 
 ### In Progress
 
-### In Progress
-
-- Dashboard interface styling and responsive implementation.
+- Final responsive review and adjustments across mobile, tablet, and desktop screen sizes.
 
 Further development will follow the project roadmap.
 
