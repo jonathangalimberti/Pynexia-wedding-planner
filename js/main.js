@@ -1,6 +1,13 @@
 import { createWedding } from "./storage.js";
 import { logIn } from "./state.js";
 
+const planCreatedModal = document.getElementById("plan-created-modal");
+const createdPlanningId = document.getElementById("created-planning-id");
+const copyPlanningIdButton = document.getElementById("copy-planning-id");
+const continueToPlannerButton = document.getElementById("continue-to-planner");
+
+let pendingPlanningId = null;
+
 const createPlanForm = document.getElementById("create-plan-form");
 const createPlanModal = document.getElementById("create-plan-modal");
 const accessPlanModal = document.getElementById("access-plan-modal");
@@ -61,6 +68,20 @@ function getInitialSettings() {
   };
 }
 
+copyPlanningIdButton.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(pendingPlanningId);
+    copyPlanningIdButton.textContent = "Copied!";
+  } catch (error) {
+    console.error("Unable to copy Planning ID:", error);
+    copyPlanningIdButton.textContent = "Copy failed";
+  }
+});
+
+continueToPlannerButton.addEventListener("click", () => {
+  navigateToPlanner(pendingPlanningId, planCreatedModal);
+});
+
 createPlanForm.addEventListener("submit", (event) => {
   event.preventDefault();
 
@@ -85,7 +106,16 @@ createPlanForm.addEventListener("submit", (event) => {
       console.error("Wedding plan was created, but login failed:", loginResult);
       return;
     }
-    navigateToPlanner(planningId, createPlanModal);
+    pendingPlanningId = planningId;
+
+    bootstrap.Modal.getOrCreateInstance(createPlanModal).hide();
+    createPlanModal.addEventListener("hidden.bs.modal", () => {
+      if (!pendingPlanningId) return;
+    
+      createdPlanningId.textContent = pendingPlanningId;
+    
+      bootstrap.Modal.getOrCreateInstance(planCreatedModal).show();
+    });
   } catch (error) {
     console.error("Unable to create wedding plan:", error);
   }

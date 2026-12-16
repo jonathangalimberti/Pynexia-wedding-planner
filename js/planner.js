@@ -45,6 +45,8 @@ import { getSettings, updateSettings } from "./modules/settings.js";
 
 import { getDashboardData } from "./modules/dashboard.js";
 
+const planningIdElement = document.getElementById("planning-id");
+
 const settingsForm = document.getElementById("settings-form");
 const currencySetting = document.getElementById("currency-setting");
 const dateFormatSetting = document.getElementById("date-format-setting");
@@ -858,7 +860,7 @@ function formatDate(dateString, dateFormat) {
 }
 
 function getWeddingOverview(dashboardData) {
-  const { couple, weddingDate } = dashboardData.wedding;
+  const {id, couple, weddingDate } = dashboardData.wedding;
 
   const coupleName = `${couple.partnerOne} & ${couple.partnerTwo}`;
 
@@ -881,6 +883,7 @@ function getWeddingOverview(dashboardData) {
     coupleName,
     weddingDate,
     daysRemaining,
+    planningId: id,
   };
 }
 
@@ -968,6 +971,7 @@ function getOverviewData(dashboardData) {
 
 function renderWeddingOverview(weddingData, settings) {
   const coupleName = weddingData.coupleName;
+  planningIdElement.textContent = `Planning ID: ${weddingData.planningId}`;
 
   document.getElementById("couple-name").textContent = coupleName;
   document.getElementById("wedding-title").textContent =

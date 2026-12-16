@@ -280,6 +280,60 @@
       </div>
     </main>
 
+    <div
+      class="modal fade"
+      id="plan-created-modal"
+      tabindex="-1"
+      aria-labelledby="plan-created-modal-title"
+      aria-hidden="true"
+      data-bs-backdrop="static"
+      data-bs-keyboard="false"
+    >
+      <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content">
+          <div class="modal-header">
+            <div>
+              <p class="eyebrow mb-2">You're all set</p>
+              <h2 class="modal-title fs-3" id="plan-created-modal-title">
+                Your Wedding Plan Is Ready!
+              </h2>
+            </div>
+          </div>
+
+          <div class="modal-body">
+            <p>Your wedding plan has been created successfully.</p>
+
+            <p>
+              Save your Planning ID. You'll need it whenever you want to access
+              your wedding plan again.
+            </p>
+
+            <div class="d-flex align-items-center gap-2">
+              <code id="created-planning-id" class="flex-grow-1"></code>
+
+              <button
+                type="button"
+                class="btn btn-outline-secondary"
+                id="copy-planning-id"
+              >
+                Copy
+              </button>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-primary-custom"
+              id="continue-to-planner"
+            >
+              Continue to Planner
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <footer class="site-footer text-center">
       <p>Wedding Planner · Plan. Organize. Enjoy.</p>
     </footer>
