@@ -96,6 +96,27 @@ const editTaskForm = document.getElementById("edit-task-form");
 
 const logoutButton = document.getElementById("logout-btn");
 
+const sidebar = document.getElementById("planner-sidebar");
+const navigationButtons = document.querySelectorAll("[data-view]");
+const plannerViews = document.querySelectorAll(".planner-view");
+const closeSidebarButton = document.getElementById("close-sidebar-btn");
+
+navigationButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const selectedView = button.dataset.view;
+
+    plannerViews.forEach((view) => {
+      view.classList.toggle("active-view", view.id === `${selectedView}-view`);
+    });
+
+    navigationButtons.forEach((navButton) => {
+      navButton.classList.toggle("active", navButton === button);
+    });
+
+    closeSidebar();
+  });
+});
+
 settingsForm.addEventListener("submit", (event) => {
   event.preventDefault();
 
@@ -761,6 +782,8 @@ logoutButton.addEventListener("click", () => {
   window.location.replace("../index.html");
 });
 
+closeSidebarButton.addEventListener("click", closeSidebar);
+
 const planningId = sessionStorage.getItem("planningId");
 
 if (!planningId) {
@@ -787,6 +810,12 @@ if (!planningId) {
       refreshCalendar();
       refreshSettings();
     }
+  }
+}
+
+function closeSidebar() {
+  if (window.matchMedia("(max-width: 767.98px)").matches) {
+    bootstrap.Offcanvas.getOrCreateInstance(sidebar).hide();
   }
 }
 

@@ -92,59 +92,58 @@
     padding: 0.45rem 0.9rem;
     font-size: 0.8rem;
   }
-}
+  /* Expenses */
 
-/* Expenses */
+  .expense-item {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 1rem;
+  }
 
-.expense-item {
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  padding: 1rem;
-}
+  .expense-content {
+    flex-basis: 100%;
+  }
 
-.expense-content {
-  flex-basis: 100%;
-}
+  .expense-payment-status {
+    flex: 1;
+  }
 
-.expense-payment-status {
-  flex: 1;
-}
+  .expense-actions {
+    justify-content: flex-end;
+  }
 
-.expense-actions {
-  justify-content: flex-end;
-}
+  .expense-actions button {
+    padding: 0.45rem 0.9rem;
+    font-size: 0.8rem;
+  }
 
-.expense-actions button {
-  padding: 0.45rem 0.9rem;
-  font-size: 0.8rem;
-}
+  /* Calendar */
 
-/* Calendar */
+  .calendar-event {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 1rem;
+  }
 
-.calendar-event {
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  padding: 1rem;
-}
+  .calendar-event-content {
+    flex-basis: 100%;
+  }
 
-.calendar-event-content {
-  flex-basis: 100%;
-}
+  .calendar-event-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
 
-.calendar-event-actions {
-  width: 100%;
-  justify-content: flex-end;
-}
+  .calendar-event-actions button {
+    padding: 0.45rem 0.9rem;
+    font-size: 0.8rem;
+  }
 
-.calendar-event-actions button {
-  padding: 0.45rem 0.9rem;
-  font-size: 0.8rem;
-}
+  /* Settings */
 
-/* Settings */
-
-#settings-form {
-  padding: 1.25rem;
+  #settings-form {
+    padding: 1.25rem;
+  }
 }
 
 /* Tablet */

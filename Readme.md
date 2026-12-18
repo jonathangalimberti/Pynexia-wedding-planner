@@ -15,6 +15,7 @@ The application initially uses browser-based storage, allowing users to create a
 Implemented features:
 
 - **Dashboard:** Displays an overview of wedding planning progress, including task completion, guest confirmations, budget summaries, wishlist status, and upcoming events.
+- **Planner Navigation:** Navigate between independent application sections through a responsive sidebar, with an offcanvas menu on smaller screens.
 - **Task Management:** Create, edit, delete, and track wedding-related tasks.
 - **Guest Management:** Organize guest lists and RSVP confirmations.
 - **Budget Management:** Track estimated and actual wedding expenses, including payment status.
@@ -189,7 +190,7 @@ State modifications are handled in memory and can be persisted to Local Storage 
 
 ## Project Status
 
-**Status:** Initial setup, storage foundation, state management, functional modules, Dashboard data integration, and initial interface styling implemented.
+**Status:** Core application functionality, state management, Dashboard integration, responsive planner navigation, and interface styling implemented. Final responsive refinements are ongoing.
 
 ### Completed
 
@@ -229,6 +230,11 @@ State modifications are handled in memory and can be persisted to Local Storage 
 - Dashboard integration and functional testing.
 - Interface styling for Dashboard and functional modules.
 - Responsive layouts for the main Dashboard components and functional modules.
+- Responsive planner layout with sidebar navigation.
+- Independent views for Dashboard, Tasks, Guests, Wishlist, Budget, Calendar, and Settings.
+- Section navigation with dynamic view visibility.
+- Mobile offcanvas navigation using Bootstrap.
+- Separation of application modals from planner views.
 
 ### In Progress
 
@@ -242,7 +248,7 @@ Further development will follow the project roadmap.
 2. Open the project folder in Visual Studio Code.
 3. Run the project using a local development server, such as the Live Server extension.
 4. Open `index.html` to access the landing page.
-5. Navigate to the Planner through the main navigation.
+5. Create a new wedding plan or access an existing one using its Planning ID.
 
 ## License
 

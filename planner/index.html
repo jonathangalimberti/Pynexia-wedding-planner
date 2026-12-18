@@ -27,7 +27,7 @@
   <body>
     <header class="planner-header">
       <div
-        class="container py-3 d-flex justify-content-between align-items-center"
+        class="container-fluid py-3 d-flex justify-content-between align-items-center"
       >
         <div class="d-flex flex-column">
           <a href="../index.html" class="brand-link" id="couple-name">
@@ -37,403 +37,340 @@
           <small id="planning-id"></small>
         </div>
 
-        <button type="button" class="btn btn-primary-custom" id="logout-btn">
-          Log out
+        <button
+          type="button"
+          class="btn btn-primary-custom d-md-none"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#planner-sidebar"
+          aria-controls="planner-sidebar"
+          aria-label="Open navigation menu"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            fill="currentColor"
+            viewBox="0 0 16 16"
+            aria-hidden="true"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M2.5 12a.5.5 0 0 1 0-1h11a.5.5 0 0 1 0 1h-11zm0-4a.5.5 0 0 1 0-1h11a.5.5 0 0 1 0 1h-11zm0-4a.5.5 0 0 1 0-1h11a.5.5 0 0 1 0 1h-11z"
+            />
+          </svg>
         </button>
       </div>
     </header>
 
-    <main class="container py-5">
-      <!-- Wedding overview -->
-      <section id="wedding-overview" class="mb-5">
-        <p class="eyebrow">Your big day begins here</p>
+    <div class="planner-layout d-md-flex">
+      <aside
+        id="planner-sidebar"
+        class="offcanvas-md offcanvas-start planner-sidebar"
+        tabindex="-1"
+        aria-label="Main navigation"
+      >
+        <div class="offcanvas-header">
+          <h2 class="offcanvas-title">Navigation</h2>
 
-        <h1 id="wedding-title">My planning</h1>
-
-        <p id="wedding-date"></p>
-        <p id="wedding-countdown"></p>
-      </section>
-
-      <!-- Planning summary -->
-      <section id="planning-summary" class="mb-5">
-        <h2 class="mb-4">Your planning overview</h2>
-
-        <div class="row g-4">
-          <!-- Tasks -->
-          <div class="col-12 col-md-6">
-            <article id="tasks-summary">
-              <h3>Tasks</h3>
-              <p id="tasks-progress"></p>
-              <p id="tasks-completed"></p>
-              <p id="tasks-pending"></p>
-            </article>
-          </div>
-
-          <!-- Guests -->
-          <div class="col-12 col-md-6">
-            <article id="guests-summary">
-              <h3>Guests</h3>
-              <p id="guests-total"></p>
-              <p id="guests-confirmed"></p>
-              <p id="guests-pending"></p>
-            </article>
-          </div>
-
-          <!-- Budget -->
-          <div class="col-12 col-md-6">
-            <article id="budget-summary">
-              <h3>Budget</h3>
-              <p id="budget-estimated"></p>
-              <p id="budget-actual"></p>
-              <p id="budget-usage"></p>
-              <p id="budget-paid"></p>
-              <p id="budget-pending"></p>
-              <p id="budget-remaining"></p>
-            </article>
-          </div>
-
-          <!-- Wishlist -->
-          <div class="col-12 col-md-6">
-            <article id="wishlist-summary">
-              <h3>Wishlist</h3>
-              <p id="wishlist-total"></p>
-              <p id="wishlist-purchased"></p>
-              <p id="wishlist-pending"></p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- Tasks -->
-      <section id="tasks-section" class="mb-5">
-        <div class="section-header">
-          <h2>Tasks</h2>
           <button
             type="button"
-            class="btn btn-primary-custom"
-            id="add-task-btn"
-            data-bs-toggle="modal"
-            data-bs-target="#create-task-modal"
-          >
-            Add task
-          </button>
+            class="btn-close"
+            aria-label="Close"
+            id="close-sidebar-btn"
+          ></button>
         </div>
 
-        <div id="tasks-container"></div>
+        <div class="offcanvas-body p-md-2">
+          <nav>
+            <ul class="nav nav-pills flex-column">
+              <li class="nav-item">
+                <button
+                  type="button"
+                  class="nav-link active"
+                  data-view="dashboard"
+                >
+                  Dashboard
+                </button>
+              </li>
 
-        <!-- Create task modal -->
-        <div
-          class="modal fade"
-          id="create-task-modal"
-          tabindex="-1"
-          aria-labelledby="create-task-modal-title"
-          aria-hidden="true"
-        >
-          <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-              <form id="create-task-form">
-                <div class="modal-header">
-                  <h2 class="modal-title fs-5" id="create-task-modal-title">
-                    Add a new task
-                  </h2>
-                  <button
-                    type="button"
-                    class="btn-close"
-                    data-bs-dismiss="modal"
-                    aria-label="Close"
-                  ></button>
-                </div>
+              <li class="nav-item">
+                <button type="button" class="nav-link" data-view="tasks">
+                  Tasks
+                </button>
+              </li>
 
-                <div class="modal-body">
-                  <div class="mb-3">
-                    <label for="task-title" class="form-label">Title *</label>
-                    <input
-                      type="text"
-                      class="form-control"
-                      id="task-title"
-                      name="title"
-                      required
-                    />
-                  </div>
+              <li class="nav-item">
+                <button type="button" class="nav-link" data-view="guests">
+                  Guests
+                </button>
+              </li>
 
-                  <div class="mb-3">
-                    <label for="task-description" class="form-label">
-                      Description
-                    </label>
-                    <textarea
-                      class="form-control"
-                      id="task-description"
-                      name="description"
-                      rows="2"
-                    ></textarea>
-                  </div>
+              <li class="nav-item">
+                <button type="button" class="nav-link" data-view="wishlist">
+                  Wishlist
+                </button>
+              </li>
 
-                  <div class="mb-3">
-                    <label for="task-due-date" class="form-label">
-                      Due date
-                    </label>
-                    <input
-                      type="date"
-                      class="form-control"
-                      id="task-due-date"
-                      name="dueDate"
-                    />
-                  </div>
-                </div>
+              <li class="nav-item">
+                <button type="button" class="nav-link" data-view="budget">
+                  Budget
+                </button>
+              </li>
 
-                <div class="modal-footer">
-                  <button
-                    type="button"
-                    class="btn btn-secondary"
-                    data-bs-dismiss="modal"
-                  >
-                    Cancel
-                  </button>
-                  <button type="submit" class="btn btn-primary-custom">
-                    Save task
-                  </button>
-                </div>
-              </form>
+              <li class="nav-item">
+                <button type="button" class="nav-link" data-view="calendar">
+                  Calendar
+                </button>
+              </li>
+
+              <li class="nav-item">
+                <button type="button" class="nav-link" data-view="settings">
+                  Settings
+                </button>
+              </li>
+
+              <li class="nav-item">
+                <button
+                  type="button"
+                  class="btn btn-primary-custom px-4"
+                  id="logout-btn"
+                >
+                  Log out
+                </button>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </aside>
+
+      <main class="planner-main flex-grow-1 container-fluid p-4">
+        <div id="dashboard-view" class="planner-view active-view">
+          <!-- Wedding overview -->
+          <section id="wedding-overview" class="mb-5">
+            <p class="eyebrow">Your big day begins here</p>
+
+            <h1 id="wedding-title">My planning</h1>
+
+            <p id="wedding-date"></p>
+            <p id="wedding-countdown"></p>
+          </section>
+
+          <!-- Planning summary -->
+          <section id="planning-summary" class="mb-5">
+            <h2 class="mb-4">Your planning overview</h2>
+
+            <div class="row g-4">
+              <!-- Tasks -->
+              <div class="col-12 col-md-6">
+                <article id="tasks-summary">
+                  <h3>Tasks</h3>
+                  <p id="tasks-progress"></p>
+                  <p id="tasks-completed"></p>
+                  <p id="tasks-pending"></p>
+                </article>
+              </div>
+
+              <!-- Guests -->
+              <div class="col-12 col-md-6">
+                <article id="guests-summary">
+                  <h3>Guests</h3>
+                  <p id="guests-total"></p>
+                  <p id="guests-confirmed"></p>
+                  <p id="guests-pending"></p>
+                </article>
+              </div>
+
+              <!-- Budget -->
+              <div class="col-12 col-md-6">
+                <article id="budget-summary">
+                  <h3>Budget</h3>
+                  <p id="budget-estimated"></p>
+                  <p id="budget-actual"></p>
+                  <p id="budget-usage"></p>
+                  <p id="budget-paid"></p>
+                  <p id="budget-pending"></p>
+                  <p id="budget-remaining"></p>
+                </article>
+              </div>
+
+              <!-- Wishlist -->
+              <div class="col-12 col-md-6">
+                <article id="wishlist-summary">
+                  <h3>Wishlist</h3>
+                  <p id="wishlist-total"></p>
+                  <p id="wishlist-purchased"></p>
+                  <p id="wishlist-pending"></p>
+                </article>
+              </div>
             </div>
+          </section>
+
+          <!-- Upcoming events -->
+          <section id="upcoming-view" class="mb-5">
+            <h2>Upcoming events</h2>
+
+            <div id="events-container"></div>
+          </section>
+        </div>
+        <!-- Tasks -->
+        <section id="tasks-view" class="planner-view mb-5">
+          <div class="section-header">
+            <h2>Tasks</h2>
+            <button
+              type="button"
+              class="btn btn-primary-custom"
+              id="add-task-btn"
+              data-bs-toggle="modal"
+              data-bs-target="#create-task-modal"
+            >
+              Add task
+            </button>
           </div>
-        </div>
-      </section>
 
-      <!-- Guests -->
-      <section id="guests-section" class="mb-5">
-        <div class="section-header">
-          <h2>Guests</h2>
-          <button
-            type="button"
-            class="btn btn-primary-custom"
-            id="add-guest-btn"
-            data-bs-toggle="modal"
-            data-bs-target="#create-guest-modal"
-          >
-            Add guest
-          </button>
-        </div>
+          <div id="tasks-container"></div>
+        </section>
 
-        <div id="guests-container"></div>
+        <!-- Guests -->
+        <section id="guests-view" class="planner-view mb-5">
+          <div class="section-header">
+            <h2>Guests</h2>
+            <button
+              type="button"
+              class="btn btn-primary-custom"
+              id="add-guest-btn"
+              data-bs-toggle="modal"
+              data-bs-target="#create-guest-modal"
+            >
+              Add guest
+            </button>
+          </div>
 
-        <!-- Create guest modal -->
-        <div
-          class="modal fade"
-          id="create-guest-modal"
-          tabindex="-1"
-          aria-labelledby="create-guest-modal-title"
-          aria-hidden="true"
-        >
-          <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-              <form id="create-guest-form">
-                <div class="modal-header">
-                  <h2 class="modal-title fs-5" id="create-guest-modal-title">
-                    Add a new guest
-                  </h2>
-                  <button
-                    type="button"
-                    class="btn-close"
-                    data-bs-dismiss="modal"
-                    aria-label="Close"
-                  ></button>
-                </div>
+          <div id="guests-container"></div>
+        </section>
 
-                <div class="modal-body">
-                  <div class="mb-3">
-                    <label for="guest-first-name" class="form-label">
-                      First name *
-                    </label>
-                    <input
-                      type="text"
-                      class="form-control"
-                      id="guest-first-name"
-                      name="firstName"
-                      required
-                    />
-                  </div>
-
-                  <div class="mb-3">
-                    <label for="guest-last-name" class="form-label">
-                      Last name *
-                    </label>
-                    <input
-                      type="text"
-                      class="form-control"
-                      id="guest-last-name"
-                      name="lastName"
-                      required
-                    />
-                  </div>
-
-                  <div class="mb-3">
-                    <label for="guest-email" class="form-label">Email</label>
-                    <input
-                      type="email"
-                      class="form-control"
-                      id="guest-email"
-                      name="email"
-                    />
-                  </div>
-
-                  <div class="mb-3">
-                    <label for="guest-phone" class="form-label">
-                      Phone *
-                    </label>
-                    <input
-                      type="tel"
-                      class="form-control"
-                      id="guest-phone"
-                      name="phone"
-                      required
-                    />
-                  </div>
-                </div>
-
-                <div class="modal-footer">
-                  <button
-                    type="button"
-                    class="btn btn-secondary"
-                    data-bs-dismiss="modal"
-                  >
-                    Cancel
-                  </button>
-                  <button type="submit" class="btn btn-primary-custom">
-                    Save guest
-                  </button>
-                </div>
-              </form>
+        <!-- wishlist -->
+        <section id="wishlist-view" class="planner-view planner-section mb-5">
+          <div class="section-header">
+            <div>
+              <h2>Wishlist</h2>
+              <p>Keep track of the items you would love for your wedding.</p>
             </div>
-          </div>
-        </div>
-      </section>
 
-      <section id="wishlist-section" class="planner-section mb-5">
-        <div class="section-header">
-          <div>
-            <h2>Wishlist</h2>
-            <p>Keep track of the items you would love for your wedding.</p>
-          </div>
-
-          <button
-            type="button"
-            class="btn btn-primary-custom"
-            data-bs-toggle="modal"
-            data-bs-target="#create-wishlist-item-modal"
-          >
-            Add item
-          </button>
-        </div>
-
-        <div id="wishlist-container" class="wishlist-container">
-          <!-- Wishlist items will be rendered here -->
-        </div>
-      </section>
-
-      <!-- Budget -->
-      <section id="budget-section" class="mb-5">
-        <div class="section-header">
-          <h2>Expenses</h2>
-
-          <button
-            type="button"
-            class="btn btn-primary-custom"
-            id="add-expense-btn"
-            data-bs-toggle="modal"
-            data-bs-target="#create-expense-modal"
-          >
-            Add expense
-          </button>
-        </div>
-
-        <div id="expenses-container">
-          <!-- Expenses will be rendered here -->
-        </div>
-      </section>
-
-      <!-- Upcoming events -->
-      <section id="upcoming-events" class="mb-5">
-        <h2>Upcoming events</h2>
-
-        <div id="events-container"></div>
-      </section>
-
-      <!-- Calendar -->
-      <section id="calendar-section" class="mb-5">
-        <div class="section-header">
-          <h2>Calendar</h2>
-
-          <button
-            type="button"
-            class="btn btn-primary-custom"
-            id="add-event-btn"
-            data-bs-toggle="modal"
-            data-bs-target="#create-event-modal"
-          >
-            Add event
-          </button>
-        </div>
-
-        <div id="calendar-container">
-          <!-- Events will be rendered here -->
-        </div>
-      </section>
-
-      <!-- Settings -->
-      <section id="settings-section" class="mb-5">
-        <div class="section-header">
-          <h2>Settings</h2>
-        </div>
-
-        <form id="settings-form">
-          <div class="mb-3">
-            <label for="currency-setting" class="form-label"> Currency </label>
-            <select
-              class="form-select"
-              id="currency-setting"
-              name="currency"
-              required
+            <button
+              type="button"
+              class="btn btn-primary-custom"
+              data-bs-toggle="modal"
+              data-bs-target="#create-wishlist-item-modal"
             >
-              <option value="USD">USD ($)</option>
-              <option value="ARS">ARS ($)</option>
-              <option value="EUR">EUR (€)</option>
-              <option value="GBP">GBP (£)</option>
-              <option value="BRL">BRL (R$)</option>
-              <option value="CLP">CLP ($)</option>
-              <option value="COP">COP ($)</option>
-              <option value="MXN">MXN ($)</option>
-              <option value="UYU">UYU ($U)</option>
-              <option value="CAD">CAD ($)</option>
-              <option value="AUD">AUD ($)</option>
-              <option value="JPY">JPY (¥)</option>
-              <option value="CNY">CNY (¥)</option>
-              <option value="INR">INR (₹)</option>
-              <option value="CHF">CHF (Fr.)</option>
-            </select>
+              Add item
+            </button>
           </div>
 
-          <div class="mb-3">
-            <label for="date-format-setting" class="form-label">
-              Date format
-            </label>
-            <select
-              class="form-select"
-              id="date-format-setting"
-              name="dateFormat"
-              required
+          <div id="wishlist-container" class="wishlist-container">
+            <!-- Wishlist items will be rendered here -->
+          </div>
+        </section>
+
+        <!-- Budget -->
+        <section id="budget-view" class="planner-view mb-5">
+          <div class="section-header">
+            <h2>Expenses</h2>
+
+            <button
+              type="button"
+              class="btn btn-primary-custom"
+              id="add-expense-btn"
+              data-bs-toggle="modal"
+              data-bs-target="#create-expense-modal"
             >
-              <option value="DD/MM/YYYY">DD/MM/YYYY</option>
-              <option value="MM/DD/YYYY">MM/DD/YYYY</option>
-              <option value="YYYY-MM-DD">YYYY-MM-DD</option>
-            </select>
+              Add expense
+            </button>
           </div>
 
-          <button type="submit" class="btn btn-primary-custom">
-            Save settings
-          </button>
-        </form>
-      </section>
-    </main>
+          <div id="expenses-container">
+            <!-- Expenses will be rendered here -->
+          </div>
+        </section>
+
+        <!-- Calendar -->
+        <section id="calendar-view" class="planner-view mb-5">
+          <div class="section-header">
+            <h2>Calendar</h2>
+
+            <button
+              type="button"
+              class="btn btn-primary-custom"
+              id="add-event-btn"
+              data-bs-toggle="modal"
+              data-bs-target="#create-event-modal"
+            >
+              Add event
+            </button>
+          </div>
+
+          <div id="calendar-container">
+            <!-- Events will be rendered here -->
+          </div>
+        </section>
+
+        <!-- Settings -->
+        <section id="settings-view" class="planner-view mb-5">
+          <div class="section-header">
+            <h2>Settings</h2>
+          </div>
+
+          <form id="settings-form">
+            <div class="mb-3">
+              <label for="currency-setting" class="form-label">
+                Currency
+              </label>
+              <select
+                class="form-select"
+                id="currency-setting"
+                name="currency"
+                required
+              >
+                <option value="USD">USD ($)</option>
+                <option value="ARS">ARS ($)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="GBP">GBP (£)</option>
+                <option value="BRL">BRL (R$)</option>
+                <option value="CLP">CLP ($)</option>
+                <option value="COP">COP ($)</option>
+                <option value="MXN">MXN ($)</option>
+                <option value="UYU">UYU ($U)</option>
+                <option value="CAD">CAD ($)</option>
+                <option value="AUD">AUD ($)</option>
+                <option value="JPY">JPY (¥)</option>
+                <option value="CNY">CNY (¥)</option>
+                <option value="INR">INR (₹)</option>
+                <option value="CHF">CHF (Fr.)</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label for="date-format-setting" class="form-label">
+                Date format
+              </label>
+              <select
+                class="form-select"
+                id="date-format-setting"
+                name="dateFormat"
+                required
+              >
+                <option value="DD/MM/YYYY">DD/MM/YYYY</option>
+                <option value="MM/DD/YYYY">MM/DD/YYYY</option>
+                <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary-custom">
+              Save settings
+            </button>
+          </form>
+        </section>
+      </main>
+    </div>
 
     <!-- Create event modal -->
     <div
@@ -631,6 +568,81 @@
       </div>
     </div>
 
+    <!-- Create task modal -->
+    <div
+      class="modal fade"
+      id="create-task-modal"
+      tabindex="-1"
+      aria-labelledby="create-task-modal-title"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <form id="create-task-form">
+            <div class="modal-header">
+              <h2 class="modal-title fs-5" id="create-task-modal-title">
+                Add a new task
+              </h2>
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Close"
+              ></button>
+            </div>
+
+            <div class="modal-body">
+              <div class="mb-3">
+                <label for="task-title" class="form-label">Title *</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="task-title"
+                  name="title"
+                  required
+                />
+              </div>
+
+              <div class="mb-3">
+                <label for="task-description" class="form-label">
+                  Description
+                </label>
+                <textarea
+                  class="form-control"
+                  id="task-description"
+                  name="description"
+                  rows="2"
+                ></textarea>
+              </div>
+
+              <div class="mb-3">
+                <label for="task-due-date" class="form-label"> Due date </label>
+                <input
+                  type="date"
+                  class="form-control"
+                  id="task-due-date"
+                  name="dueDate"
+                />
+              </div>
+            </div>
+
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal"
+              >
+                Cancel
+              </button>
+              <button type="submit" class="btn btn-primary-custom">
+                Save task
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
     <!-- Edit task modal -->
     <div
       class="modal fade"
@@ -702,6 +714,95 @@
               </button>
               <button type="submit" class="btn btn-primary-custom">
                 Save changes
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Create guest modal -->
+    <div
+      class="modal fade"
+      id="create-guest-modal"
+      tabindex="-1"
+      aria-labelledby="create-guest-modal-title"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <form id="create-guest-form">
+            <div class="modal-header">
+              <h2 class="modal-title fs-5" id="create-guest-modal-title">
+                Add a new guest
+              </h2>
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Close"
+              ></button>
+            </div>
+
+            <div class="modal-body">
+              <div class="mb-3">
+                <label for="guest-first-name" class="form-label">
+                  First name *
+                </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="guest-first-name"
+                  name="firstName"
+                  required
+                />
+              </div>
+
+              <div class="mb-3">
+                <label for="guest-last-name" class="form-label">
+                  Last name *
+                </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="guest-last-name"
+                  name="lastName"
+                  required
+                />
+              </div>
+
+              <div class="mb-3">
+                <label for="guest-email" class="form-label">Email</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="guest-email"
+                  name="email"
+                />
+              </div>
+
+              <div class="mb-3">
+                <label for="guest-phone" class="form-label"> Phone * </label>
+                <input
+                  type="tel"
+                  class="form-control"
+                  id="guest-phone"
+                  name="phone"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal"
+              >
+                Cancel
+              </button>
+              <button type="submit" class="btn btn-primary-custom">
+                Save guest
               </button>
             </div>
           </form>
@@ -798,6 +899,7 @@
       </div>
     </div>
 
+    <!-- Create wishlist modal -->
     <div
       class="modal fade"
       id="create-wishlist-item-modal"
@@ -887,6 +989,7 @@
       </div>
     </div>
 
+    <!-- Edit wishlist modal -->
     <div
       class="modal fade"
       id="edit-wishlist-item-modal"

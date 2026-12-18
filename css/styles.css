@@ -47,9 +47,9 @@ a {
 }
 
 .btn-primary-custom {
-  padding: 0.7rem 1.5rem;
+  padding: 0.5rem 0.5rem;
   border: 1px solid var(--color-primary);
-  border-radius: 2rem;
+  border-radius: 10px;
   background-color: var(--color-primary);
   color: var(--color-text);
   transition: background-color 0.2s ease;
@@ -105,6 +105,10 @@ a {
 
 .planner-header {
   border-bottom: 1px solid var(--color-primary);
+}
+
+.planner-main {
+  border-left: 1px solid var(--color-primary);
 }
 
 /* Task modals */
@@ -167,4 +171,12 @@ a {
 #edit-task-modal .modal-footer .btn {
   border-radius: 2rem;
   padding: 0.65rem 1.25rem;
+}
+
+.planner-view {
+  display: none;
+}
+
+.planner-view.active-view {
+  display: block;
 }
